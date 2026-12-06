@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.cdnfonts.com/css/extenda-40-hecto');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Poppins', 'Verdana', sans-serif;
+  --font-body: 'Poppins', 'Verdana', sans-serif;
+  --font-portfolio: 'Extenda 40 Hecto', 'Poppins', sans-serif;
+  --col-bg: #050510;
+  --col-bg2: #07071a;
+  --col-blue: #2c67ed;
+  --col-blue-light: #3c84f6;
+  --col-teal: #10b981;
+  --col-pink: #ec4899;
+  --col-white: #f0f0ff;
+  --col-muted: #c0c0dc;
+  --col-border: rgba(255, 255, 255, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #030712;
+  color: #ffffff;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+.hero-title-welcome {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.08em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.hero-title-portfolio {
+  font-family: var(--font-portfolio);
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  line-height: 0.84;
+  text-transform: uppercase;
+}
+
+.dark-pages {
+  position: relative;
+  isolation: isolate;
+}
+
+.dark-pages__background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  height: 100vh;
+  height: 100dvh;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
+  pointer-events: none;
+}
+
+.dark-pages__background.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.dark-pages__content {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-portfolio-light-background='true'] .dark-pages__background {
+  visibility: hidden;
+}
+
+.portfolio-pages {
+  position: relative;
+  isolation: isolate;
+}
+
+.portfolio-pages__background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  height: 100vh;
+  height: 100dvh;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.portfolio-pages__background.is-active {
+  visibility: visible;
+}
+
+html:not([data-portfolio-light-background='true']) .portfolio-pages__background {
+  visibility: hidden;
+}
+
+.portfolio-pages__content {
+  position: relative;
+  z-index: 1;
+}
+
+.photo-gallery {
+  position: relative;
+  min-height: 860px;
+  padding: 0 0 30px;
+  background: transparent;
+  overflow: clip;
+  color: #111827;
+}
+
+.photo-gallery__header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding-top: 42px;
+}
+
+.photo-gallery__header h2 {
+  margin: 0;
+  font-size: clamp(2.7rem, 5vw, 5rem);
+  letter-spacing: -0.07em;
+  font-weight: 900;
+  color: #111827;
+  line-height: 0.96;
+}
+
+.photo-gallery__header p {
+  margin: 14px auto 0;
+  max-width: 620px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(17, 24, 39, 0.7);
+}
+
+.photo-gallery__carousel {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-top: 12px;
+  height: 610px;
+}
+
+.photo-gallery__flex {
+  border-radius: 0;
+  overflow: hidden;
+  background: transparent;
+  box-shadow: none;
+}
+
+.photo-gallery .flex-carousel__caption {
+  left: 50%;
+  right: auto;
+  top: auto;
+  bottom: 16px;
+  z-index: 3;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transform: translateX(-50%);
+}
+
+/* Custom Soft Card Shadow */
+.soft-card-shadow {
+  box-shadow: 0 187px 75px #00000003,
+              0 105px 63px #0000000d,
+              0 47px 47px #00000017,
+              0 12px 26px #0000001a,
+              0 2px 12px #0000000d;
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s cubic-bezier(.22, 1, .36, 1);
+}
+
+.soft-card-shadow:hover {
+  box-shadow: 0 187px 75px #00000005,
+              0 105px 63px #0000000f,
+              0 52px 50px #0000001c,
+              0 16px 30px #0000001f,
+              0 3px 14px #0000000f;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050510;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
